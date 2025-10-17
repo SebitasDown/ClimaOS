@@ -4,12 +4,13 @@ def obtener_coordenadas (ciudad):
     # Obtenemos la API de Open-Meteo Geocoding para obtener la latitud y longitud
     geo_url = "https://geocoding-api.open-meteo.com/v1/search"
     # Count 1 es para que devuelva las coincidencias si ponemos mas de 1 apareceran mas ciuadades
-    parametros = {"name": ciudad, "count": 1, "languaje": "es"}
+    parametros = {"name": ciudad, "count": 1, "language": "es"}
     
     # Se manda la informacion al server para obtener lo que deseamos que seria la ciudad 
     resp = requests.get(geo_url, params=parametros)
 
-    if resp.status_code == 200 and "results" in resp.json():
+    data = resp.json()
+    if resp.status_code == 200 and data.get("results"):
         datos = resp.json()["results"][0]
         # Nos devuelve los datos que deseamos y los guarda en la variable datos
         return datos ["latitude"], datos["longitude"], datos["name"]
